@@ -1,0 +1,39 @@
+{
+  "name": "dentsplat",
+  "version": "1.0.0",
+  "description": "Browser-native WebGL2 3DGS/2DGS showcase, DSPK container, and multi-scene compression benchmark.",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 5177",
+    "test:dspk": "node tools/test-ply2dspk.ts",
+    "test:dspk:sh3": "node --experimental-strip-types tools/test-dspk-sh3.ts",
+    "verify:assets": "node tools/verify-showcase-assets.mjs"
+  },
+  "keywords": [
+    "3dgs",
+    "2dgs",
+    "webgl2",
+    "gaussian-splatting",
+    "compression",
+    "dspk"
+  ],
+  "author": "DentSplat contributors",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  },
+  "private": true
+}
