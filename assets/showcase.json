@@ -1,0 +1,191 @@
+{
+  "generated": "verified from DSPK headers",
+  "models": [
+    {
+      "id": "prostho601",
+      "full": {
+        "splats": 74000,
+        "bytes": 3478795,
+        "sh_degree": 3,
+        "sha256": "b78f0e9b3431f1508433e26c06a15b3cdba638cde82f42ac7743a61f28b7c570"
+      },
+      "sh1": {
+        "splats": 74000,
+        "bytes": 2146766,
+        "sh_degree": 1,
+        "sha256": "85ee0dd6a30f9d2510ec0b88ac7c1dd3e96ebb113ce71fff5e00b702751a7493"
+      },
+      "pruned3": {
+        "splats": 24667,
+        "bytes": 1160144,
+        "sh_degree": 3,
+        "sha256": "76f061ef909e6f5bd6f89efd195cb71903ddbe0a3dea70dfd7adf500ea8c3814"
+      },
+      "pruned": {
+        "splats": 7400,
+        "bytes": 348595,
+        "sh_degree": 3,
+        "sha256": "18fda9e974a6db5f766d59baded6f36a3b451b5d1fb443a551f73dcf821f6368"
+      }
+    },
+    {
+      "id": "maxilla",
+      "full": {
+        "splats": 74000,
+        "bytes": 3478778,
+        "sh_degree": 3,
+        "sha256": "f7d4a13edbf559e52459ea29260cc80b4e0b3282b7ad9a5858232f42deb77998"
+      },
+      "sh1": {
+        "splats": 74000,
+        "bytes": 2146749,
+        "sh_degree": 1,
+        "sha256": "1282fb7bc55da9fb1da1ea903aedf46a6ef805131e36ac428ebcdfc1a84e4547"
+      },
+      "pruned3": {
+        "splats": 24667,
+        "bytes": 1160127,
+        "sh_degree": 3,
+        "sha256": "42a03ff1249ba6ade2aee319946dfc78af989f501a57668d149b556aa35ad582"
+      },
+      "pruned": {
+        "splats": 7400,
+        "bytes": 348578,
+        "sh_degree": 3,
+        "sha256": "df7da14d62eacc76dedc8922cc8e3fd6ecce381f09253fa1f7631e732002112e"
+      }
+    },
+    {
+      "id": "dentvoxel0095",
+      "full": {
+        "splats": 111000,
+        "bytes": 3219808,
+        "sh_degree": 1,
+        "sha256": "85ce0f43dec13de2acae580162544da9d1105e6963a65773867362bca0b0f395"
+      },
+      "pruned": {
+        "splats": 37000,
+        "bytes": 1073808,
+        "sh_degree": 1,
+        "sha256": "ac1630c9081b991ab034f68c6f5f81360f34218949030696e81b6c62092d9dee"
+      }
+    },
+    {
+      "id": "mandible125",
+      "full": {
+        "splats": 80000,
+        "bytes": 1600829,
+        "sh_degree": 0,
+        "sha256": "a48402d37e8a05a989f26999b1587c6e762a2b95df27938297a40d55a3703120"
+      }
+    },
+    {
+      "id": "materials",
+      "full": {
+        "splats": 74000,
+        "bytes": 3478807,
+        "sh_degree": 3,
+        "sha256": "e352ce48456d1baa4228e0e0f093995f7a0de855888889a40c9d68397decdc1c"
+      },
+      "sh1": {
+        "splats": 74000,
+        "bytes": 2146778,
+        "sh_degree": 1,
+        "sha256": "57b1c49ee12d85ba4e7d3b8888eb02f8c755d5b2657109b56d4432a709878b7e"
+      },
+      "pruned3": {
+        "splats": 24667,
+        "bytes": 1160156,
+        "sh_degree": 3,
+        "sha256": "2c743ba39ca3415ec458fdca90fa19be6f217e8d958e4511f662072b5954994c"
+      },
+      "pruned": {
+        "splats": 7400,
+        "bytes": 348607,
+        "sh_degree": 3,
+        "sha256": "8a8eb77ccbd53178017d6dd29778ee88eac00909f97dec246c2e0018af888b9b"
+      }
+    },
+    {
+      "id": "lego",
+      "full": {
+        "splats": 74000,
+        "bytes": 3478764,
+        "sh_degree": 3,
+        "sha256": "af6398c421a73b86a6f7dce1dbc94052afea03554aa0aa24dc356d6687aa89c7"
+      },
+      "sh1": {
+        "splats": 74000,
+        "bytes": 2146735,
+        "sh_degree": 1,
+        "sha256": "b1eaf2d662a34ecb06c76399982e63cbeeb7554a4b3ca409615f5be9b1294423"
+      },
+      "pruned3": {
+        "splats": 24667,
+        "bytes": 1160113,
+        "sh_degree": 3,
+        "sha256": "24492dd23b330d701fc67f37f5b0005cd41c236cccc9dc158638cf1b4276d1cd"
+      },
+      "pruned": {
+        "splats": 7400,
+        "bytes": 348564,
+        "sh_degree": 3,
+        "sha256": "9d38b7e3dc05877ffabc9cb265d5b42d1a0c1aea3b29e8ad2647b213785d2546"
+      }
+    },
+    {
+      "id": "bonsai",
+      "full": {
+        "splats": 41946,
+        "bytes": 1972260,
+        "sh_degree": 3,
+        "sha256": "e2013d0b47faa2b4867d79d02a41f517409101ce1e728bc8dfdd6ef10872bd28"
+      },
+      "sh1": {
+        "splats": 41946,
+        "bytes": 1217203,
+        "sh_degree": 1,
+        "sha256": "45990ffbb54a30e12709d02104dbbda7b42865495864f0109028f45cede1eb49"
+      },
+      "pruned3": {
+        "splats": 13982,
+        "bytes": 657952,
+        "sh_degree": 3,
+        "sha256": "be4cbaf3e33b50bea4910eb9ad4258ec39a6fcb1e2f1d9a2468524b17b07219e"
+      },
+      "pruned": {
+        "splats": 4195,
+        "bytes": 197963,
+        "sh_degree": 3,
+        "sha256": "a582c1de7a64ea3c792bde6029e20f814af54558802a62cbabdbdd1c480a91b5"
+      }
+    },
+    {
+      "id": "ficus",
+      "full": {
+        "splats": 74000,
+        "bytes": 3478758,
+        "sh_degree": 3,
+        "sha256": "1e195e102d657b326cd9bea12c6975917d5a7a630817f4fdabe9643018f8ad2f"
+      },
+      "sh1": {
+        "splats": 74000,
+        "bytes": 2146729,
+        "sh_degree": 1,
+        "sha256": "3dadf2c3fe6f7d094c0e0d24b7b51048b67b96697daa388e899f517c405a9101"
+      },
+      "pruned3": {
+        "splats": 24667,
+        "bytes": 1160107,
+        "sh_degree": 3,
+        "sha256": "a0d22cbe29cf7b284585fa6035302b55c74b60a24926fb22f153c0705ec19ca6"
+      },
+      "pruned": {
+        "splats": 7400,
+        "bytes": 348558,
+        "sh_degree": 3,
+        "sha256": "c8a386c980f72920ef7d91571ee0e531f5706e392bd0991bfc727bc5c48a1b0e"
+      }
+    }
+  ]
+}
