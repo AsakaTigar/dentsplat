@@ -1,0 +1,67 @@
+{
+  "schema": "dentsplat-open-metrics-v1",
+  "scene": "materials",
+  "method": "gsplat-1.6.0-mcmc",
+  "split": {
+    "protocol": "zero-based registered-image index divisible by 8",
+    "registered_images": 400,
+    "train_images": 350,
+    "test_images": 50
+  },
+  "recipe": {
+    "max_steps": 15000,
+    "cap_max": 80000,
+    "opacity_reg": 0.01,
+    "scale_reg": 0.01,
+    "sh_degree": 3,
+    "device": "RTX 5070 Ti WSL2 CUDA 12.8"
+  },
+  "steps": [
+    1000,
+    3000,
+    7000,
+    15000
+  ],
+  "curve": [
+    {
+      "step": 1000,
+      "source_step": 999,
+      "train_loss": 0.05042814090847969,
+      "test_psnr": 21.034587860107422,
+      "test_ssim": 0.8300511240959167,
+      "test_lpips": 0.2944600582122803,
+      "num_gaussians": 80000,
+      "train_sec": 23.262
+    },
+    {
+      "step": 3000,
+      "source_step": 2999,
+      "train_loss": 0.04249130189418793,
+      "test_psnr": 25.886381149291992,
+      "test_ssim": 0.9192001223564148,
+      "test_lpips": 0.13265715539455414,
+      "num_gaussians": 80000,
+      "train_sec": 51.984
+    },
+    {
+      "step": 7000,
+      "source_step": 6999,
+      "train_loss": 0.01839580200612545,
+      "test_psnr": 28.85027503967285,
+      "test_ssim": 0.9520419239997864,
+      "test_lpips": 0.08987506479024887,
+      "num_gaussians": 80000,
+      "train_sec": 101.105
+    },
+    {
+      "step": 15000,
+      "source_step": 14999,
+      "train_loss": 0.012819969095289707,
+      "test_psnr": 30.19403648376465,
+      "test_ssim": 0.9617714285850525,
+      "test_lpips": 0.0758330225944519,
+      "num_gaussians": 80000,
+      "train_sec": 179.848
+    }
+  ]
+}
