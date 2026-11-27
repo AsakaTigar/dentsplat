@@ -106,7 +106,7 @@ The curated model assets are **derived, quantized, and modified for browser disp
 
 Attribution, license links, and change notices must be retained when sharing these assets. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the full notices and software attributions.
 
-**Not distributed:** raw training data, NIfTI, large FP32 PLY training dumps, Blender renders, checkpoints, and Teeth3DS+ derivatives. A small curated PLY demo sample may remain for the local-import feature; it is a browser-display derivative, not a raw training dump. `.gitignore` blocks new raw/research payloads and allows only curated DSPK, GLB, JSON, JPG/JPEG, and PNG files under `public/assets/`; ignore rules do not delete files that are already tracked.
+**Not distributed:** raw training data, NIfTI, large FP32 PLY training dumps, Blender renders, checkpoints, and Teeth3DS+ derivatives. No PLY sample is bundled; the local-import feature accepts user-provided `.ply` files in the browser. `.gitignore` blocks raw/research payloads and allows only curated DSPK, GLB, JSON, JPG/JPEG, and PNG files under `public/assets/`.
 
 ## Scope and safety
 
