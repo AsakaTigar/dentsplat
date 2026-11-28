@@ -582,9 +582,7 @@ export default function App() {
       viewer.caseId = 'QUAD';
       const items = await viewer.loadQuadComparison(FOUR_WAY_MODELS.map((item) => ({
         name: item.name, url: assetUrl(item.url),
-        bytes: item.id === 'brush' ? reportBundle?.scenes?.sceneA_trained?.full.bytes ?? 0
-          : item.id === 'sampling' ? reportBundle?.scenes?.sceneA_ios?.full.bytes ?? 0
-            : item.id === 'gsplat' ? showcaseMetrics.mandible125?.fullBytes ?? 0 : 0,
+        bytes: item.bytes,
       })));
       if (!items || seq !== requestSeq.current) return;
       setQuadItems(items);
@@ -916,51 +914,50 @@ export default function App() {
   const showSplit = !!activeInfo?.hasAlt && split && !isQuad;
   const psnrText = (value: number) => value >= 999 ? '∞ · identical' : `${value.toFixed(2)} dB`;
 
+  const dentalModels = useMemo(() => SHOWCASE_MODELS.filter((model) => model.category === 'dental'), []);
+
   return (
     <div className="showcase-shell" ref={shellRef}>
       <header className="topbar">
-        <button type="button" className="brand" onClick={() => navigate('gallery')} aria-label="DentSplat model gallery">
-          <span className="brand-mark"><i /><i /><i /></span>
-          <span><b>DentSplat</b><small>SHOWCASE</small></span>
-        </button>
+        <div className="topbar-left">
+          <button type="button" className="brand" onClick={() => navigate('gallery')} aria-label="DentSplat model gallery">
+            <span className="brand-mark"><i /><i /><i /></span>
+            <span><b>DentSplat</b><small>CLINICAL 3DGS</small></span>
+          </button>
+          {!galleryOpen && (view === 'gallery' || view === 'inspector' || view === 'split') && (
+            <select
+              className="case-select"
+              aria-label="Select dental case"
+              value={dentalModels.some((model) => model.id === selectedId) ? selectedId ?? '' : ''}
+              onChange={(event) => {
+                const chosen = dentalModels.find((model) => model.id === event.target.value);
+                if (chosen) {
+                  setSelectedId(chosen.id);
+                  setLocalName(null);
+                  setGalleryOpen(false);
+                }
+              }}
+            >
+              {dentalModels.map((model) => (
+                <option key={model.id} value={model.id}>{model.name}</option>
+              ))}
+            </select>
+          )}
+        </div>
         <nav className="topnav" aria-label="Showcase views">
           {NAV_ITEMS.map((item) => (
             <button key={item.id} type="button" className={view === item.id ? 'active' : ''} onClick={() => navigate(item.id)}>{item.label}</button>
           ))}
         </nav>
         <div className="top-actions">
-          <span className="webgl-status"><i />WebGL2</span>
+          {!galleryOpen && (
+            <button type="button" className="top-action" onClick={shoot} title="Export current viewport snapshot"><Icon name="camera" /><span>Snapshot</span></button>
+          )}
           <button type="button" className="top-action" onClick={() => fileInputRef.current?.click()}><Icon name="upload" /><span>Import</span></button>
           <button type="button" className="top-action icon-only" onClick={toggleFullscreen} aria-label={fullscreen ? 'Exit browser fullscreen' : 'Enter browser fullscreen'} title="Browser fullscreen"><Icon name="fullscreen" /></button>
           <input ref={fileInputRef} type="file" accept=".dspk,.ply" hidden onChange={(event) => { const file = event.target.files?.[0]; if (file) void loadLocalFile(file); event.target.value = ''; }} />
         </div>
       </header>
-
-      {!galleryOpen && (
-        <div className="viewer-toolbar">
-          <div className="toolbar-modes" aria-label="Gaussian rendering mode">
-            {RENDER_MODES.map((item) => (
-              <button key={item.id} type="button" className={renderMode === item.id ? 'active' : ''} title={item.note} onClick={() => setRenderMode(item.id)}>{item.label}</button>
-            ))}
-          </div>
-          <span className="toolbar-divider" />
-          <button type="button" className={sheen ? 'active' : ''} disabled={!activeInfo?.hasSH1 && !activeInfo?.hasSH3} onClick={() => setSheen((value) => !value)} title="Toggle spherical-harmonic view-dependent sheen">SH / Sheen</button>
-          <button type="button" className={spin ? 'active' : ''} onClick={() => setSpin((value) => !value)}>Auto Rotate</button>
-          <button type="button" className={mode === 'measure' ? 'active' : ''} onClick={() => setMode((value) => value === 'measure' ? 'pick' : 'measure')}>Measure</button>
-          {activeInfo?.hasAlt && view !== 'split' && (
-            <>
-              <span className="toolbar-divider" />
-              <button type="button" className={variant === 'full' && !split ? 'active' : ''} onClick={() => { setVariant('full'); setSplit(false); }}>Full</button>
-              <button type="button" className={variant === 'pruned' && !split ? 'active' : ''} onClick={() => { setVariant('pruned'); setSplit(false); }}>Pruned</button>
-              <button type="button" className={split ? 'active' : ''} onClick={() => setSplit((value) => !value)}>Split</button>
-            </>
-          )}
-          <span className="toolbar-spacer" />
-          <button type="button" className="bench-button" disabled={!activeInfo?.hasAlt || benching || isQuad} onClick={() => void runBench()}>{benching ? 'Reading pixels…' : 'Live PSNR'}</button>
-          <button type="button" onClick={shoot} title="Export current view"><Icon name="camera" /><span>Snapshot</span></button>
-          <button type="button" onClick={resetView}><Icon name="reset" /><span>Reset</span></button>
-        </div>
-      )}
 
       <main
         className={`workspace view-${view}${galleryOpen ? ' gallery-open' : ''}${activeInfo && !galleryOpen ? ' with-panel' : ''}`}
@@ -975,7 +972,7 @@ export default function App() {
           {!galleryOpen && activeInfo && (
             <>
               <div className="viewport-header">
-                <div className="viewport-title"><span className="live-dot" /><b>{activeInfo.name}</b><span>{activeInfo.category === 'general' ? 'GENERAL BENCHMARK' : activeInfo.category === 'compare' ? 'SYNCHRONIZED 2×2' : activeInfo.category.toUpperCase()}</span></div>
+                <div className="viewport-title"><span className="live-dot" /><b>{activeInfo.name}</b><span>{activeInfo.category === 'general' ? 'GENERAL BENCHMARK' : activeInfo.category === 'compare' ? 'SYNCHRONIZED 2×2' : activeInfo.source}</span></div>
                 <div className="viewport-stats"><span><b>{stats.fps}</b> FPS</span><span>{fmtInt(stats.splats)} splats</span>{stats.bytes > 0 && <span>{fmtMB(stats.bytes)} MB</span>}<span className="gpu-name">{stats.gpu}</span></div>
               </div>
               {!isQuad && viewPresets.length > 0 && (
@@ -997,7 +994,33 @@ export default function App() {
                   <button type="button" onClick={() => { setMeasures([]); viewerRef.current?.clearMeasure(); }}>Clear</button>
                 </div>
               )}
-              <div className="viewport-hint">Drag: orbit · Right-drag: pan · Scroll: zoom{view === 'inspector' ? ' · Click: inspect Gaussian' : ''}</div>
+              <div className="viewer-dock" role="toolbar" aria-label="Viewport controls">
+                <div className="toolbar-modes" aria-label="Gaussian rendering mode">
+                  {RENDER_MODES.map((item) => (
+                    <button key={item.id} type="button" className={renderMode === item.id ? 'active' : ''} title={item.note} onClick={() => setRenderMode(item.id)}>{item.label}</button>
+                  ))}
+                </div>
+                <span className="toolbar-divider" />
+                <button type="button" className={sheen ? 'active' : ''} disabled={!activeInfo?.hasSH1 && !activeInfo?.hasSH3} onClick={() => setSheen((value) => !value)} title="Toggle spherical-harmonic view-dependent sheen">SH</button>
+                <button type="button" className={spin ? 'active' : ''} onClick={() => setSpin((value) => !value)} title="Toggle auto rotation">Orbit</button>
+                <button type="button" className={mode === 'measure' ? 'active' : ''} onClick={() => setMode((value) => value === 'measure' ? 'pick' : 'measure')} title="Measure 3D distance">Measure</button>
+                {activeInfo?.hasAlt && view !== 'split' && (
+                  <>
+                    <span className="toolbar-divider" />
+                    <button type="button" className={variant === 'full' && !split ? 'active' : ''} onClick={() => { setVariant('full'); setSplit(false); }}>Full</button>
+                    <button type="button" className={variant === 'pruned' && !split ? 'active' : ''} onClick={() => { setVariant('pruned'); setSplit(false); }}>Pruned</button>
+                    <button type="button" className={split ? 'active' : ''} onClick={() => setSplit((value) => !value)}>Split</button>
+                  </>
+                )}
+                {activeInfo?.hasAlt && !isQuad && (
+                  <>
+                    <span className="toolbar-divider" />
+                    <button type="button" className="bench-button" disabled={benching} onClick={() => void runBench()}>{benching ? 'Reading…' : 'Live PSNR'}</button>
+                  </>
+                )}
+                <span className="toolbar-divider" />
+                <button type="button" className="dock-icon" onClick={resetView} title="Reset view"><Icon name="reset" /></button>
+              </div>
               {isQuad && (
                 <div className="quad-overlay">
                   {quadItems.map((item) => (

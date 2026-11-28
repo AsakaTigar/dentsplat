@@ -8,7 +8,7 @@ const specs = [
   { id: 'prostho601', full: 'scene_prostho601_sh3.dspk', pruned: 'scene_prostho601_sh3_pruned10.dspk', preview: 'previews/prostho601.jpg', degree: 3, count: 74000 },
   { id: 'maxilla', full: 'scene_maxilla_sh3.dspk', pruned: 'scene_maxilla_sh3_pruned10.dspk', preview: 'previews/maxilla.jpg', degree: 3, count: 74000 },
   { id: 'dentvoxel0095', full: 'sceneB_dentvoxel_full.dspk', pruned: 'sceneB_dentvoxel_pruned.dspk', preview: 'previews/dentvoxel0095.jpg', degree: 1, count: 111000 },
-  { id: 'mandible125', full: 'sceneA_gsplat_web.dspk', preview: 'previews/mandible125.jpg', degree: 0, count: 80000 },
+  { id: 'mandible125', full: 'sceneA_trained_full.dspk', preview: 'previews/mandible125.jpg', degree: 1, count: 28691 },
   { id: 'materials', full: 'scene_materials_sh3.dspk', pruned: 'scene_materials_sh3_pruned10.dspk', preview: 'previews/materials.jpg', degree: 3, count: 74000 },
   { id: 'lego', full: 'scene_lego_sh3.dspk', pruned: 'scene_lego_sh3_pruned10.dspk', preview: 'previews/lego.jpg', degree: 3, count: 74000 },
   { id: 'bonsai', full: 'scene_bonsai_sh3.dspk', pruned: 'scene_bonsai_sh3_pruned10.dspk', preview: 'previews/bonsai.jpg', degree: 3, count: 41946 },

@@ -28,7 +28,7 @@ function Preview({ model }: { model: ShowcaseModel }) {
           <span>Preview pending</span>
         </div>
       )}
-      <span className="model-category">{model.categoryLabel}</span>
+      <span className="model-category">{model.source}</span>
       <span className="sh-badge">{model.shLabel}</span>
     </div>
   );
@@ -44,66 +44,51 @@ type Props = {
 };
 
 export default function ModelGallery({ models, metrics, selectedId, loadingId, onSelect, onImport }: Props) {
-  const groups: { category: ShowcaseModel['category']; title: string; subtitle: string }[] = [
-    { category: 'dental', title: 'Dental 3DGS', subtitle: 'Patient anatomy, restorative scans and translucent semantics' },
-  ];
+  const items = models.filter((model) => model.category === 'dental');
   return (
     <div className="gallery">
-      <section className="gallery-hero">
-        <div>
-          <span className="eyebrow">Browser-native dental Gaussian showcase</span>
-          <h1>Dental scans.<br /><em>One canvas.</em></h1>
-          <p>Explore dental 3DGS and 2DGS representations, compare geometry and compression, and inspect individual Gaussians without installing a viewer.</p>
-        </div>
-        <div className="hero-aside">
-          <div className="webgl-pill"><i /> WebGL2 · local processing</div>
-          <div className="hero-stat"><b>04</b><span>dental cases</span></div>
-          <div className="hero-stat"><b>04</b><span>benchmark representations</span></div>
-          <button type="button" className="import-card" onClick={onImport}>
-            <span className="import-icon">↥</span>
-            <span><b>Import a local model</b><small>.dspk or .ply · stays on this device</small></span>
+      <div className="gallery-inner">
+        <header className="gallery-bar">
+          <div className="gallery-bar-title">
+            <span className="eyebrow">Dental 3DGS / 2DGS / CBCT Library</span>
+            <div className="gallery-bar-row">
+              <h1>Dental Cases</h1>
+              <span className="gallery-count">{items.length} curated public assets · WebGL2 local decode</span>
+            </div>
+          </div>
+          <button type="button" className="gallery-import-btn" onClick={onImport}>
+            <span className="import-glyph">↥</span>
+            <span>Import local .dspk / .ply</span>
           </button>
-        </div>
-      </section>
+        </header>
 
-      {groups.map((group) => {
-        const items = models.filter((model) => model.category === group.category);
-        return (
-          <section className="gallery-group" key={group.category} aria-labelledby={`group-${group.category}`}>
-            <div className="gallery-group-head">
-              <div><span className="group-index">{group.category === 'dental' ? '01' : '02'}</span><h2 id={`group-${group.category}`}>{group.title}</h2></div>
-              <p>{group.subtitle}</p>
-              <span className="group-count">{items.length} models</span>
-            </div>
-            <div className="model-grid">
-              {items.map((model, index) => (
-                <article className={`model-card${selectedId === model.id ? ' selected' : ''}`} key={model.id}>
-                  <button type="button" className="model-card-open" onClick={() => onSelect(model)} aria-label={`Load ${model.name}`}>
-                    <Preview model={model} />
-                    <div className="model-card-body">
-                      <span className="model-number">{String(index + 1).padStart(2, '0')} / {model.id}</span>
-                      <h3>{model.name}</h3>
-                      <p>{model.description}</p>
-                      <div className="model-meta">
-                        <span>{model.source}</span>
-                        <span>{model.license}</span>
-                      </div>
-                      <div className="model-card-foot">
-                        <span>{modelMetricText(metrics[model.id])}</span>
-                        <span className="open-label">{loadingId === model.id ? 'Loading…' : 'Open model'} <i>↗</i></span>
-                      </div>
-                    </div>
-                  </button>
-                </article>
-              ))}
-            </div>
-          </section>
-        );
-      })}
-      <footer className="gallery-footer">
-        <span>DentSplat Showcase</span>
-        <span>Orbit · Pan · Zoom · Compare · Inspect</span>
-      </footer>
+        <div className="model-grid" role="list">
+          {items.map((model, index) => (
+            <article className={`model-card${selectedId === model.id ? ' selected' : ''}`} key={model.id} role="listitem">
+              <button type="button" className="model-card-open" onClick={() => onSelect(model)} aria-label={`Load ${model.name}`}>
+                <Preview model={model} />
+                <div className="model-card-body">
+                  <div className="model-card-meta-top">
+                    <span className="model-number">{String(index + 1).padStart(2, '0')} · {model.id}</span>
+                    <span className="model-license">{model.license}</span>
+                  </div>
+                  <h3>{model.name}</h3>
+                  <p>{model.description}</p>
+                  <div className="model-card-foot">
+                    <span>{modelMetricText(metrics[model.id])}</span>
+                    <span className="open-label">{loadingId === model.id ? 'Loading…' : 'Open'} <i>→</i></span>
+                  </div>
+                </div>
+              </button>
+            </article>
+          ))}
+        </div>
+
+        <footer className="gallery-footer">
+          <span>DentSplat · Clinical WebGL2 Gaussian Workstation</span>
+          <span>Poseidon3D · ProsthoObjects3D · DentVoxel v4</span>
+        </footer>
+      </div>
     </div>
   );
 }

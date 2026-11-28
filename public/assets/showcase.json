@@ -73,10 +73,10 @@
     {
       "id": "mandible125",
       "full": {
-        "splats": 80000,
-        "bytes": 1600829,
-        "sh_degree": 0,
-        "sha256": "a48402d37e8a05a989f26999b1587c6e762a2b95df27938297a40d55a3703120"
+        "splats": 28691,
+        "bytes": 832835,
+        "sh_degree": 1,
+        "sha256": "e9ad74f5d0edaa5ef48ed259b2ff9b63ff33a13027d300e3aa26dd85fdd775bd"
       }
     },
     {

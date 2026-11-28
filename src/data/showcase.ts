@@ -53,12 +53,12 @@ export const SHOWCASE_MODELS: ShowcaseModel[] = [
     proxyUrl: './assets/proxy_B_dentvoxel.glb', metaUrl: './assets/meta_B_dentvoxel.json', equalByteSplit: true,
   },
   {
-    id: 'mandible125', name: 'Mandible 4-Way Benchmark', category: 'dental', categoryLabel: 'Dental 3DGS',
-    full: './assets/sceneA_gsplat_web.dspk', preview: './assets/previews/mandible125.jpg',
-    shDegree: 0, shLabel: 'SH0 web export', source: 'Poseidon3D · case 000125', license: 'CC BY 4.0',
+    id: 'mandible125', name: 'Mandible · Brush 3DGS', category: 'dental', categoryLabel: 'Dental 3DGS',
+    full: './assets/sceneA_trained_full.dspk', preview: './assets/previews/mandible125.jpg',
+    shDegree: 1, shLabel: 'SH1', source: 'Poseidon3D · case 000125', license: 'CC BY 4.0',
     sourceUrl: 'https://zenodo.org/records/15608906',
-    description: 'The case-125 mandible used by the synchronized four-way benchmark. This card opens the gsplat 3DGS web export; no pruned packet is asserted.',
-    preset: { id: 'iso', label: 'Isometric', theta: 18, phi: 12, radius: 135 },
+    description: 'Brush-trained anisotropic 3DGS reconstruction of the case-125 mandible (SH1, 0.168 mm mean error). Compare with gsplat 3DGS, 2DGS and Surface Sampling in 4-Way Compare.',
+    preset: { id: 'iso', label: 'Isometric', theta: 22, phi: 14, radius: 122 },
     proxyUrl: './assets/proxy_A_poseidon.glb', metaUrl: './assets/meta_A_gsplat.json',
   },
   {
@@ -142,8 +142,8 @@ export function normalizeShowcaseManifest(value: unknown): Record<string, Showca
 }
 
 export const FOUR_WAY_MODELS = [
-  { id: 'gsplat', name: 'gsplat 3DGS', url: './assets/sceneA_gsplat_web.dspk', shLabel: 'SH0', note: 'MCMC-trained 3DGS web export' },
-  { id: '2dgs', name: '2DGS', url: './assets/sceneA_2dgs_web.dspk', shLabel: 'SH0', note: 'Surfel 2DGS web export' },
-  { id: 'brush', name: 'Brush 3DGS', url: './assets/sceneA_trained_full.dspk', shLabel: 'SH1', note: 'Brush-trained anisotropic Gaussians' },
-  { id: 'sampling', name: 'Surface Sampling', url: './assets/sceneA_poseidon_full.dspk', shLabel: 'SH0', note: 'Untrained same-source surface baseline' },
+  { id: 'gsplat', name: 'gsplat 3DGS', url: './assets/sceneA_gsplat_web.dspk', bytes: 1600829, shLabel: 'SH0', note: 'MCMC-trained 3DGS web export' },
+  { id: '2dgs', name: '2DGS', url: './assets/sceneA_2dgs_web.dspk', bytes: 484775, shLabel: 'SH0', note: 'Surfel 2DGS web export' },
+  { id: 'brush', name: 'Brush 3DGS', url: './assets/sceneA_trained_full.dspk', bytes: 832835, shLabel: 'SH1', note: 'Brush-trained anisotropic Gaussians' },
+  { id: 'sampling', name: 'Surface Sampling', url: './assets/sceneA_poseidon_full.dspk', bytes: 1196970, shLabel: 'SH0', note: 'Untrained same-source surface baseline' },
 ] as const;
