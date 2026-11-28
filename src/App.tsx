@@ -15,7 +15,9 @@ import {
 } from './data/showcase.ts';
 import ModelGallery, { formatBytes, modelMetricText } from './ui/ModelGallery.tsx';
 import Odontogram, { type ToothMeta } from './ui/Odontogram.tsx';
-import GaussianPlot, { GaussianDensityPlot, ProjectionPlot, ShAppearancePlot } from './ui/GaussianPlot.tsx';
+import GaussianPlot, {
+  GaussianDensityPlot, GaussianIsosurfacePlot, MatrixGrid, ProjectionPlot, ShAppearancePlot, ShCoefficientPanel,
+} from './ui/GaussianPlot.tsx';
 
 type WorkspaceView = 'gallery' | 'compare' | 'split' | 'training' | 'inspector';
 type RenderMode = 'rgb' | 'ellipsoid' | 'centers' | 'heatmap';
@@ -97,9 +99,9 @@ const hashView = (): WorkspaceView | null => {
   return NAV_ITEMS.some((item) => item.id === value) ? value as WorkspaceView : null;
 };
 const hashModel = () => {
-  const value = hash().split(/[,/]/)[0];
+  const parts = hash().split(/[,/]/);
   const legacy: Record<string, string> = { A2: 'mandible125', B: 'dentvoxel0095' };
-  const id = legacy[value] ?? value;
+  const id = legacy[parts[0]] ?? parts.find((part) => SHOWCASE_MODELS.some((model) => model.id === part));
   return SHOWCASE_MODELS.find((model) => model.id === id)?.id ?? null;
 };
 
@@ -295,7 +297,7 @@ export default function App() {
 
   const [view, setView] = useState<WorkspaceView>(initialView);
   const [galleryOpen, setGalleryOpen] = useState(initialView === 'gallery' && !initialModel);
-  const [selectedId, setSelectedId] = useState<string | null>(initialModel);
+  const [selectedId, setSelectedId] = useState<string | null>(initialModel ?? (initialView === 'inspector' ? 'mandible125' : initialView === 'split' ? 'dentvoxel0095' : null));
   const [hasOpenedViewer, setHasOpenedViewer] = useState(!!initialModel || initialView !== 'gallery');
   const [activeInfo, setActiveInfo] = useState<ActiveInfo | null>(null);
   const [activeLoadKey, setActiveLoadKey] = useState<string | null>(null);
@@ -546,7 +548,7 @@ export default function App() {
       viewer.setVariant('full', hasAlt); viewer.setLayerAlphaMap(nextAlphas); viewer.flyTo(presets[0]);
       setVariant('full'); setSplit(hasAlt);
       setLabInfo(viewer.setLabMode('rgb'));
-      history.replaceState(null, '', `#${model.id}`);
+      history.replaceState(null, '', view === 'gallery' ? `#${model.id}` : `#${view},${model.id}`);
       setLoading(false); setLoadingId(null);
     } catch (error) {
       if (seq !== requestSeq.current) return;
@@ -554,7 +556,7 @@ export default function App() {
       setErr(String(error instanceof Error ? error.message : error));
       setLoading(false); setLoadingId(null);
     }
-  }, [loadReportBundle, reportBundle, resetTransient, showcaseMetrics]);
+  }, [loadReportBundle, reportBundle, resetTransient, showcaseMetrics, view]);
 
   const requiredLoadKey = useMemo(() => {
     if (!showcaseReady || galleryOpen || !selectedId) return null;
@@ -756,7 +758,7 @@ export default function App() {
     const onHash = () => {
       const modelId = hashModel();
       if (modelId) {
-        setSelectedId(modelId); setLocalName(null); setHasOpenedViewer(true); setGalleryOpen(false); setView('gallery');
+        setSelectedId(modelId); setLocalName(null); setHasOpenedViewer(true); setGalleryOpen(false); setView(hashView() ?? 'gallery');
       } else {
         const next = hashView();
         if (next) navigate(next);
@@ -1077,10 +1079,12 @@ export default function App() {
                   <>
                     <div className="gaussian-badges"><span>{gaussian.precision === 'fp32' ? 'FP32 RAW' : 'DSPK QUANTIZED'}</span>{isDental && <span>FDI {gaussian.fdi || '—'}</span>}{isDental && <span>{LOCAL_LAYER_NAMES[gaussian.layer] ?? `Layer ${gaussian.layer}`}</span>}<span>SH{gaussian.shDegree}</span></div>
                     <dl className="kv-list gaussian-kv"><dt>Position μ</dt><dd>{gaussian.center.map((value) => value.toFixed(3)).join(', ')} {gaussUnit}</dd><dt>Scale σ</dt><dd>{gaussian.scales.map((value) => value.toFixed(4)).join(', ')} {gaussUnit}</dd><dt>Quaternion WXYZ</dt><dd>{[gaussian.quat[3], ...gaussian.quat.slice(0, 3)].map((value) => value.toFixed(3)).join(' / ')}</dd><dt>Opacity</dt><dd>{gaussian.alpha.toFixed(3)}</dd><dt>RGB DC</dt><dd>{gaussian.color.map((value) => value.toFixed(3)).join(' / ')}</dd></dl>
-                    <div className="panel-section"><h3>Principal axes</h3><GaussianPlot sigmas={gaussian.axes.sigmas} unit={gaussUnit} /><GaussianDensityPlot center={gaussian.center} covariance={gaussian.covariance} axes={gaussian.axes} alpha={gaussian.alpha} unit={gaussUnit} /><p className="panel-note">PDF peak {gaussianPdfAt(gaussian.center, gaussian.center, gaussian.covariance).toExponential(2)} {gaussUnit}⁻³ · {labSigma}σ amplitude {isosurfaceAmplitude(gaussian.alpha, labSigma).toFixed(4)}</p><div className="sigma-picker">{([1, 2, 3] as const).map((value) => <button key={value} type="button" className={labSigma === value ? 'active' : ''} onClick={() => setLabSigma(value)}>{value}σ</button>)}</div></div>
+                    <div className="panel-section"><h3>Principal axes & 3D PDF</h3><GaussianPlot sigmas={gaussian.axes.sigmas} unit={gaussUnit} /><GaussianIsosurfacePlot axes={gaussian.axes} alpha={gaussian.alpha} sigmaRadius={labSigma} unit={gaussUnit} /><p className="panel-note">The surface is dᵀΣ⁻¹d = ρ². Its splat amplitude is α·exp(−ρ²/2); the normalized spatial PDF uses the same covariance and is shown separately.</p><div className="sigma-picker">{([1, 2, 3] as const).map((value) => <button key={value} type="button" className={labSigma === value ? 'active' : ''} onClick={() => setLabSigma(value)}>{value}σ</button>)}</div><GaussianDensityPlot center={gaussian.center} covariance={gaussian.covariance} axes={gaussian.axes} alpha={gaussian.alpha} unit={gaussUnit} /><p className="panel-note">PDF peak {gaussianPdfAt(gaussian.center, gaussian.center, gaussian.covariance).toExponential(2)} {gaussUnit}⁻³ · {labSigma}σ amplitude {isosurfaceAmplitude(gaussian.alpha, labSigma).toFixed(4)}</p></div>
                     {unit === 'mm' && <div className="panel-section"><h3>Screen projection</h3><ProjectionPlot viewer={viewerRef.current} index={gaussian.index} /></div>}
                     <div className="panel-section"><h3>Covariance Σ ({gaussUnit}²)</h3><div className="cov-grid">{[0, 1, 2].map((row) => [0, 1, 2].map((column) => <span key={`${row}-${column}`} className={row === column ? 'diag' : ''}>{gaussian.covariance[row * 3 + column].toExponential(2)}</span>))}</div><div className="eigen-list">{gaussian.axes.sigmas.map((sigma, index) => <span key={index}>σ{index + 1} {sigma.toFixed(4)} {gaussUnit}</span>)}</div></div>
-                    {gaussian.sh1 && <details className="panel-details" open><summary>SH1 appearance</summary><ShAppearancePlot sh1={gaussian.sh1} base={gaussian.color} /><code className="coefficient-line">{gaussian.sh1.map((value) => value.toFixed(3)).join(', ')}</code></details>}
+                    <div className="panel-section"><h3>Rotation R (quaternion → matrix)</h3><MatrixGrid values={gaussian.rotation} label="Gaussian rotation matrix" /><div className="eigen-list">{gaussian.axes.directions.map((direction, index) => <span key={index}>e{index + 1} [{direction.map((value) => value.toFixed(3)).join(', ')}]</span>)}</div><p className="panel-note">Σ = R diag(σx², σy², σz²) Rᵀ. Principal directions are eigenvectors ordered by descending eigenvalue.</p></div>
+                    <ShCoefficientPanel gaussian={gaussian} />
+                    {gaussian.sh1 && <details className="panel-details" open><summary>SH1 appearance</summary><ShAppearancePlot sh1={gaussian.sh1} base={gaussian.color} /></details>}
                     <div className="panel-section"><h3>Live edit</h3>{([0, 1, 2] as const).map((axis) => <div className="slider-row" key={`p${axis}`}><label>μ {['X', 'Y', 'Z'][axis]}<b>{gaussian.center[axis].toFixed(3)}</b></label><input type="range" min={(gaussOriginal?.center[axis] ?? gaussian.center[axis]) - 10} max={(gaussOriginal?.center[axis] ?? gaussian.center[axis]) + 10} step={0.01} value={gaussian.center[axis]} onChange={(event) => editGaussian('position', axis, Number(event.target.value))} /></div>)}{([0, 1, 2] as const).map((axis) => <div className="slider-row" key={`s${axis}`}><label>σ {['X', 'Y', 'Z'][axis]}<b>{gaussian.scales[axis].toFixed(4)}</b></label><input type="range" min={0.002} max={2} step={0.001} value={Math.min(2, Math.max(0.002, gaussian.scales[axis]))} onChange={(event) => editGaussian('scale', axis, Number(event.target.value))} /></div>)}<div className="slider-row"><label>Opacity α<b>{gaussian.alpha.toFixed(3)}</b></label><input type="range" min={0} max={1} step={0.005} value={gaussian.alpha} onChange={(event) => editGaussianOpacity(Number(event.target.value))} /></div>{(['R', 'G', 'B'] as const).map((name, axis) => <div className="slider-row" key={name}><label>DC {name}<b>{gaussian.color[axis].toFixed(3)}</b></label><input type="range" min={0} max={1} step={0.005} value={gaussian.color[axis]} onChange={(event) => editGaussian('color', axis as 0 | 1 | 2, Number(event.target.value))} /></div>)}</div>
                     {unit === 'mm' && <div className="panel-section"><button type="button" className="secondary-button" onClick={() => setAlphaMix(viewerRef.current?.alphaComposition(gaussian.index, 6) ?? null)}>Analyze pixel blending</button>{alphaMix && <><p className="panel-note">Coverage {(alphaMix.coverage * 100).toFixed(1)}% · {alphaMix.contributors.length} contributors</p><div className="alpha-list">{alphaMix.contributors.map((contributor) => <div key={contributor.index}><span>#{contributor.index}</span><span>z {contributor.depthMm.toFixed(1)} mm</span><span>α {contributor.alpha.toFixed(3)}</span><b>{(contributor.weight * 100).toFixed(1)}%</b></div>)}</div></>}</div>}
                     <div className="button-row inspector-actions"><button type="button" onClick={() => viewerRef.current?.selectGaussian(gaussian.index, { focus: true })}>Focus</button><button type="button" className={gaussIsolate ? 'active' : ''} onClick={() => setGaussIsolate((value) => !value)}>{gaussIsolate ? 'Exit isolation' : 'Isolate'}</button><button type="button" onClick={resetGaussian} disabled={!gaussOriginal}>Reset edit</button><button type="button" onClick={exportPly}>Export PLY</button></div>

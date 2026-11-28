@@ -10,7 +10,13 @@ export type GaussianState = {
   color: Vec3;
   fdi: number;
   layer: number;
+  /** Actual SH degree-0 coefficients when retained by the source; reconstructed from display RGB for DSPK. */
+  shDC: number[] | null;
+  shDCStored: boolean;
   sh1: number[] | null;
+  sh2: number[] | null;
+  sh3: number[] | null;
+  /** Original f_rest payload, retained for compatibility and PLY export. */
   shRest: number[] | null;
   shRestCount: number;
   shDegree: number;
@@ -120,4 +126,14 @@ export function gaussianAmplitudeAt(point: Vec3, center: Vec3, covariance: numbe
 
 export function isosurfaceAmplitude(alpha: number, sigmaRadius: number): number {
   return alpha * Math.exp(-0.5 * sigmaRadius * sigmaRadius);
+}
+
+/** Map a unit-sphere direction onto a constant-Mahalanobis-radius Gaussian isosurface. */
+export function gaussianIsosurfacePoint(unitDirection: Vec3, center: Vec3, axes: GaussianAxes, sigmaRadius: number): Vec3 {
+  const out: Vec3 = [...center];
+  for (let k = 0; k < 3; k++) {
+    const radius = axes.sigmas[k] * sigmaRadius * unitDirection[k];
+    for (let j = 0; j < 3; j++) out[j] += axes.directions[k][j] * radius;
+  }
+  return out;
 }

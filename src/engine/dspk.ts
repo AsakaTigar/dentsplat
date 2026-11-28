@@ -90,6 +90,8 @@ export type RawSplatData = {
   scales: Float32Array;
   colors: Float32Array;
   alphas: Float32Array;
+  /** Original f_dc coefficients, before conversion to display RGB. */
+  shDC: Float32Array | null;
   sh1: Float32Array | null;
   /** Full f_rest payload (degree 1/2/3), preserved for lossless PLY round-trips. */
   shRest: Float32Array | null;

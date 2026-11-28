@@ -274,17 +274,26 @@ export class SplatLayer {
     }
     const qn = Math.hypot(...quat) || 1;
     quat = quat.map((q) => q / qn) as [number, number, number, number];
+    const SH_C0 = 0.28209479177387814;
+    const shDC = raw?.shDC
+      ? Array.from(raw.shDC.subarray(i * 3, i * 3 + 3))
+      : color.map((v) => (v - 0.5) / SH_C0);
     const sh1 = raw?.sh1
       ? Array.from(raw.sh1.subarray(i * 9, i * 9 + 9))
       : c.sh1 ? Array.from(c.sh1.subarray(i * 9, i * 9 + 9), (v) => v / 64) : null;
-    const shRestCount = raw?.shRestCount ?? 0;
+    const shRestCount = raw?.shRestCount ?? (c.sh3 ? 36 : 0);
     const shRest = raw?.shRest
       ? Array.from(raw.shRest.subarray(i * shRestCount, i * shRestCount + shRestCount))
-      : null;
+      : c.sh3 ? Array.from(c.sh3.subarray(i * 36, i * 36 + 36), (v) => (v / 7) * c.sh3Scale) : null;
+    // Raw PLY f_rest starts at degree 1; DSPK's 36-value payload starts at degree 2.
+    const higherOffset = raw ? 9 : 0;
+    const sh2 = shRest && shRest.length >= higherOffset + 15 ? shRest.slice(higherOffset, higherOffset + 15) : null;
+    const sh3 = shRest && shRest.length >= higherOffset + 36 ? shRest.slice(higherOffset + 15, higherOffset + 36) : null;
     return {
       index: i, center, scales, quat, alpha, color,
       fdi: c.misc[i * 4 + 1], layer: c.misc[i * 4 + 2],
-      sh1, shRest, shRestCount, shDegree: raw?.shDegree ?? (c.hasSH1 ? 1 : 0),
+      shDC, shDCStored: !!raw?.shDC, sh1, sh2, sh3, shRest, shRestCount,
+      shDegree: raw?.shDegree ?? (c.hasSH3 ? 3 : c.hasSH1 ? 1 : 0),
       precision: raw ? 'fp32' : 'dspk-8bit',
     };
   }
@@ -326,7 +335,10 @@ export class SplatLayer {
     const next = color.map((v) => Math.min(1, Math.max(0, v))) as Vec3;
     const c = this.cloud;
     if (c.raw) {
-      for (let k = 0; k < 3; k++) c.raw.colors[i * 3 + k] = next[k];
+      for (let k = 0; k < 3; k++) {
+        c.raw.colors[i * 3 + k] = next[k];
+        if (c.raw.shDC) c.raw.shDC[i * 3 + k] = (next[k] - 0.5) / 0.28209479177387814;
+      }
       const f = this.geometry.getAttribute('aColorF') as THREE.BufferAttribute;
       for (let v = 0; v < 4; v++) for (let k = 0; k < 3; k++) (f.array as Float32Array)[(i * 4 + v) * 3 + k] = next[k];
       f.needsUpdate = true;
@@ -414,7 +426,7 @@ export class SplatLayer {
   /** Binary 3DGS PLY with the current (possibly edited) values. */
   exportPly(): ArrayBuffer {
     const n = this.cloud.count, c = this.cloud, raw = c.raw;
-    const restCount = raw?.shRest ? raw.shRestCount : c.hasSH1 ? 9 : 0;
+    const restCount = raw?.shRest ? raw.shRestCount : c.hasSH3 ? 45 : c.hasSH1 ? 9 : 0;
     const header = [
       'ply', 'format binary_little_endian 1.0',
       `comment DentSplat Lab export - ${raw ? 'FP32 source attributes' : 'DSPK quantized attributes'} - SH_rest ${restCount}`,
@@ -439,9 +451,14 @@ export class SplatLayer {
       const r = raw;
       const col = r ? [r.colors[i * 3], r.colors[i * 3 + 1], r.colors[i * 3 + 2]]
         : [c.color[i * 3] / 255, c.color[i * 3 + 1] / 255, c.color[i * 3 + 2] / 255];
-      for (let k = 0; k < 3; k++) { dv.setFloat32(o, (col[k] - 0.5) / SH_C0, true); o += 4; }
+      for (let k = 0; k < 3; k++) {
+        const dc = r?.shDC ? r.shDC[i * 3 + k] : (col[k] - 0.5) / SH_C0;
+        dv.setFloat32(o, dc, true); o += 4;
+      }
       for (let k = 0; k < restCount; k++) {
-        const v = r?.shRest ? r.shRest[i * restCount + k] : c.sh1 && k < 9 ? c.sh1[i * 9 + k] / 64 : 0;
+        const v = r?.shRest ? r.shRest[i * restCount + k]
+          : k < 9 ? (c.sh1?.[i * 9 + k] ?? 0) / 64
+            : c.sh3 ? (c.sh3[i * 36 + k - 9] / 7) * c.sh3Scale : 0;
         dv.setFloat32(o, v, true); o += 4;
       }
       const a = Math.min(1 - 1e-6, Math.max(1e-6, r ? r.alphas[i] : c.misc[i * 4] / 255));

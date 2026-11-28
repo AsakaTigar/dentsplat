@@ -140,6 +140,7 @@ export function parseGaussianPly(buffer: ArrayBuffer, fileName = 'local.ply'): P
   const scales = new Float32Array(n * 3);
   const colors = new Float32Array(n * 3);
   const alphas = new Float32Array(n);
+  const shDC = hasDC ? new Float32Array(n * 3) : null;
   const sh1 = shDegree >= 1 ? new Float32Array(n * 9) : null;
   const shRest = restCount > 0 ? new Float32Array(n * restCount) : null;
 
@@ -169,6 +170,7 @@ export function parseGaussianPly(buffer: ArrayBuffer, fileName = 'local.ply'): P
       } else {
         scales[i * 3 + k] = fallbackSigma;
       }
+      if (shDC) shDC[i * 3 + k] = finite(get(i, `f_dc_${k}`), 0);
       colors[i * 3 + k] = hasDC
         ? Math.min(1, Math.max(0, 0.5 + SH_C0 * finite(get(i, `f_dc_${k}`), 0)))
         : hasRGB
@@ -214,7 +216,7 @@ export function parseGaussianPly(buffer: ArrayBuffer, fileName = 'local.ply'): P
     },
   });
   cloud.raw = {
-    centers, quats, scales, colors, alphas, sh1, shRest, shRestCount: restCount, shDegree,
+    centers, quats, scales, colors, alphas, shDC, sh1, shRest, shRestCount: restCount, shDegree,
     sourceFormat: hasTwoScales ? '2DGS PLY · FP32 + declared thin axis' : hasScale && hasRot ? '3DGS PLY · FP32' : 'Point PLY · isotropic fallback',
   };
   return {

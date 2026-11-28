@@ -9,6 +9,7 @@
     "preview": "vite preview --port 5177",
     "test:dspk": "node tools/test-ply2dspk.ts",
     "test:dspk:sh3": "node --experimental-strip-types tools/test-dspk-sh3.ts",
+    "test:gaussian": "node --experimental-transform-types tools/test-gaussian.ts",
     "verify:assets": "node tools/verify-showcase-assets.mjs"
   },
   "keywords": [
