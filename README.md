@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://asakatigar.github.io/dentsplat/"><strong>Live Demo</strong></a> ·
   <a href="public/assets/geometry_metrics.json"><strong>Geometry Metrics</strong></a> ·
+  <a href="docs/dentsplat-dental-demo.mp4"><strong>Demo Video</strong></a> ·
   <a href="#overview"><strong>English</strong></a> ·
   <a href="#中文简介"><strong>中文</strong></a>
 </p>
