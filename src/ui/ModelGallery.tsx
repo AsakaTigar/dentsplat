@@ -46,19 +46,18 @@ type Props = {
 export default function ModelGallery({ models, metrics, selectedId, loadingId, onSelect, onImport }: Props) {
   const groups: { category: ShowcaseModel['category']; title: string; subtitle: string }[] = [
     { category: 'dental', title: 'Dental 3DGS', subtitle: 'Patient anatomy, restorative scans and translucent semantics' },
-    { category: 'general', title: 'General 3DGS Benchmarks', subtitle: 'Synthetic and real-world scenes for appearance and compression' },
   ];
   return (
     <div className="gallery">
       <section className="gallery-hero">
         <div>
-          <span className="eyebrow">Browser-native Gaussian showcase</span>
-          <h1>Real scenes.<br /><em>One canvas.</em></h1>
-          <p>Explore 3DGS and 2DGS representations, compare compression, replay training and inspect individual Gaussians—without installing a viewer.</p>
+          <span className="eyebrow">Browser-native dental Gaussian showcase</span>
+          <h1>Dental scans.<br /><em>One canvas.</em></h1>
+          <p>Explore dental 3DGS and 2DGS representations, compare geometry and compression, and inspect individual Gaussians without installing a viewer.</p>
         </div>
         <div className="hero-aside">
           <div className="webgl-pill"><i /> WebGL2 · local processing</div>
-          <div className="hero-stat"><b>08</b><span>curated models</span></div>
+          <div className="hero-stat"><b>04</b><span>dental cases</span></div>
           <div className="hero-stat"><b>04</b><span>benchmark representations</span></div>
           <button type="button" className="import-card" onClick={onImport}>
             <span className="import-icon">↥</span>
