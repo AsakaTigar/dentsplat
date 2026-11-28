@@ -1100,7 +1100,7 @@ export default function App() {
         {dragOver && <div className="drop-mask"><Icon name="upload" /><b>Drop local Gaussian model</b><span>.dspk or .ply · decoded in this browser · never uploaded</span></div>}
       </main>
 
-      <footer className="statusbar"><span><i className="status-dot" />{activeInfo ? activeInfo.name : 'Model Gallery'}</span><span className="status-spacer" /><span>{activeInfo ? `${coordinateLabel} · Sort ${stats.sortMs.toFixed(2)} ms` : '4 dental cases · zero install'}</span></footer>
+      <footer className="statusbar"><span><i className="status-dot" />{activeInfo && !galleryOpen ? activeInfo.name : 'Model Gallery'}</span><span className="status-spacer" /><span>{activeInfo && !galleryOpen ? `${coordinateLabel} · Sort ${stats.sortMs.toFixed(2)} ms` : '4 dental cases · zero install'}</span></footer>
     </div>
   );
 }
