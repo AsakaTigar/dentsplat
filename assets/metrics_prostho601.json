@@ -1,0 +1,58 @@
+{
+  "schema": "dentsplat-metrics-curve-v1",
+  "method": "3dgs-gsplat-mcmc-local:prostho601",
+  "split": {
+    "protocol": "test_every=8",
+    "train_images": 105,
+    "test_images": 15
+  },
+  "steps": [
+    1000,
+    3000,
+    7000,
+    15000
+  ],
+  "curve": [
+    {
+      "step": 1000,
+      "source_step": 999,
+      "train_loss": 0.0093778595328331,
+      "test_psnr": 36.3868522644043,
+      "test_ssim": 0.9841833114624023,
+      "test_lpips": 0.05782419070601463,
+      "num_gaussians": 24309,
+      "train_sec": 15.07
+    },
+    {
+      "step": 3000,
+      "source_step": 2999,
+      "train_loss": 0.005892394110560417,
+      "test_psnr": 37.29190444946289,
+      "test_ssim": 0.9873663187026978,
+      "test_lpips": 0.05002922937273979,
+      "num_gaussians": 64486,
+      "train_sec": 42.582
+    },
+    {
+      "step": 7000,
+      "source_step": 6999,
+      "train_loss": 0.003818341763690114,
+      "test_psnr": 39.46552276611328,
+      "test_ssim": 0.9923723936080933,
+      "test_lpips": 0.03026488795876503,
+      "num_gaussians": 80000,
+      "train_sec": 96.318
+    },
+    {
+      "step": 15000,
+      "source_step": 14999,
+      "train_loss": 0.0030517023988068104,
+      "test_psnr": 40.10354232788086,
+      "test_ssim": 0.9937314987182617,
+      "test_lpips": 0.02321525104343891,
+      "num_gaussians": 80000,
+      "train_sec": 202.578
+    }
+  ],
+  "note": "Local RTX 5070 Ti WSL2 run; test views are zero-based index divisible by 8."
+}

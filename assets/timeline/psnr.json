@@ -1,0 +1,208 @@
+{
+  "schema": "dentsplat-browser-psnr-v1",
+  "generated_at": "2026-11-26T09:27:56.448Z",
+  "case": "Poseidon3D 000125",
+  "protocol": {
+    "camera": "COLMAP PINHOLE 1024, qvec/tvec world-to-camera; model frame R_y(-90); Three camera local flip diag(1,-1,-1)",
+    "renderer": "DentSplat EWA WebGL2, 1024x1024, sRGB encode, black background",
+    "reference": "Blender input renders in colmap_dataset/images",
+    "views": [
+      "frame_0001.png",
+      "frame_0021.png",
+      "frame_0041.png",
+      "frame_0061.png",
+      "frame_0081.png",
+      "frame_0101.png"
+    ],
+    "view_split": "selected every 20th image; held-out membership not independently verified",
+    "metric": "whole-frame RGB PSNR (no mask); not the trainer loss/PSNR"
+  },
+  "results": [
+    {
+      "step": 1000,
+      "splats": 25581,
+      "views": [
+        {
+          "view": "frame_0001.png",
+          "psnr": 18.83
+        },
+        {
+          "view": "frame_0021.png",
+          "psnr": 19.11
+        },
+        {
+          "view": "frame_0041.png",
+          "psnr": 20.7
+        },
+        {
+          "view": "frame_0061.png",
+          "psnr": 20.33
+        },
+        {
+          "view": "frame_0081.png",
+          "psnr": 19.66
+        },
+        {
+          "view": "frame_0101.png",
+          "psnr": 18.22
+        }
+      ],
+      "mean": 19.47
+    },
+    {
+      "step": 2000,
+      "splats": 26056,
+      "views": [
+        {
+          "view": "frame_0001.png",
+          "psnr": 19.1
+        },
+        {
+          "view": "frame_0021.png",
+          "psnr": 19.26
+        },
+        {
+          "view": "frame_0041.png",
+          "psnr": 20.87
+        },
+        {
+          "view": "frame_0061.png",
+          "psnr": 20.6
+        },
+        {
+          "view": "frame_0081.png",
+          "psnr": 19.74
+        },
+        {
+          "view": "frame_0101.png",
+          "psnr": 18.29
+        }
+      ],
+      "mean": 19.64
+    },
+    {
+      "step": 3000,
+      "splats": 26438,
+      "views": [
+        {
+          "view": "frame_0001.png",
+          "psnr": 19.16
+        },
+        {
+          "view": "frame_0021.png",
+          "psnr": 19.31
+        },
+        {
+          "view": "frame_0041.png",
+          "psnr": 20.95
+        },
+        {
+          "view": "frame_0061.png",
+          "psnr": 20.66
+        },
+        {
+          "view": "frame_0081.png",
+          "psnr": 19.77
+        },
+        {
+          "view": "frame_0101.png",
+          "psnr": 18.38
+        }
+      ],
+      "mean": 19.7
+    },
+    {
+      "step": 5000,
+      "splats": 26784,
+      "views": [
+        {
+          "view": "frame_0001.png",
+          "psnr": 19.2
+        },
+        {
+          "view": "frame_0021.png",
+          "psnr": 19.33
+        },
+        {
+          "view": "frame_0041.png",
+          "psnr": 20.96
+        },
+        {
+          "view": "frame_0061.png",
+          "psnr": 20.72
+        },
+        {
+          "view": "frame_0081.png",
+          "psnr": 19.72
+        },
+        {
+          "view": "frame_0101.png",
+          "psnr": 18.35
+        }
+      ],
+      "mean": 19.71
+    },
+    {
+      "step": 10000,
+      "splats": 27724,
+      "views": [
+        {
+          "view": "frame_0001.png",
+          "psnr": 19.21
+        },
+        {
+          "view": "frame_0021.png",
+          "psnr": 19.28
+        },
+        {
+          "view": "frame_0041.png",
+          "psnr": 20.99
+        },
+        {
+          "view": "frame_0061.png",
+          "psnr": 20.74
+        },
+        {
+          "view": "frame_0081.png",
+          "psnr": 19.67
+        },
+        {
+          "view": "frame_0101.png",
+          "psnr": 18.39
+        }
+      ],
+      "mean": 19.71
+    },
+    {
+      "step": 15000,
+      "splats": 28694,
+      "views": [
+        {
+          "view": "frame_0001.png",
+          "psnr": 19.21
+        },
+        {
+          "view": "frame_0021.png",
+          "psnr": 19.28
+        },
+        {
+          "view": "frame_0041.png",
+          "psnr": 20.95
+        },
+        {
+          "view": "frame_0061.png",
+          "psnr": 20.72
+        },
+        {
+          "view": "frame_0081.png",
+          "psnr": 19.6
+        },
+        {
+          "view": "frame_0101.png",
+          "psnr": 18.33
+        }
+      ],
+      "mean": 19.68
+    }
+  ]
+}
