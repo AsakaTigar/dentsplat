@@ -285,7 +285,7 @@ function PacketRows({ info, report }: { info: ActiveInfo; report: SceneReport | 
 }
 
 export default function App() {
-  const initialModel = useMemo(hashModel, []);
+  const initialModel = useMemo(() => hashModel() ?? 'mandible125', []);
   const initialView = useMemo(() => hashView() ?? 'gallery', []);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
